@@ -15,7 +15,7 @@ const inquiryApi = {
 export default defineConfig(({ mode }) => {
   // Server-only values: put on process.env, never exposed to client code.
   const env = loadEnv(mode, process.cwd(), ['SMTP_', 'INQUIRY_'])
-  for (const [key, value] of Object.entries(env)) process.env[key] ??= value
+  for (const [key, value] of Object.entries(env)) if (value) process.env[key] = value
 
   return {
     plugins: [react(), tailwindcss(), inquiryApi],

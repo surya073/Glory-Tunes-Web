@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer'
+import { renderEmail } from './email.mjs'
 
 const MAX_BODY = 64 * 1024
 const MAX_FIELD = 5000
@@ -54,9 +55,6 @@ async function readJson(req) {
   return JSON.parse(Buffer.concat(chunks).toString('utf8'))
 }
 
-const escapeHtml = (s) =>
-  s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
-
 /** Returns the email content, or null when the submission is invalid. */
 function buildMessage(body) {
   const form = Object.hasOwn(FORMS, body?.type) ? FORMS[body.type] : null
@@ -72,16 +70,11 @@ function buildMessage(body) {
   if (form.required.some((key) => !values[key])) return null
   if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(values.email)) return null
 
-  const rows = Object.entries(values).map(([key, value]) => [form.fields[key], value])
   const name = values.name.replace(/\s+/g, ' ').slice(0, 80)
   return {
     replyTo: { name, address: values.email },
     subject: `${form.subject} from ${name}`,
-    text: rows.map(([label, value]) => `${label}:\n${value}`).join('\n\n'),
-    html: `<h2 style="font-family:sans-serif;color:#741ad2">${form.subject}</h2>
-<table cellpadding="10" style="border-collapse:collapse;font-family:sans-serif;font-size:14px">${rows
-      .map(([label, value]) => `<tr><td style="border-bottom:1px solid #ddd;vertical-align:top;color:#666">${label}</td><td style="border-bottom:1px solid #ddd;white-space:pre-wrap">${escapeHtml(value)}</td></tr>`)
-      .join('')}</table>`,
+    ...renderEmail({ type: body.type, labels: form.fields, values }),
   }
 }
 
