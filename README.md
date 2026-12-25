@@ -47,6 +47,19 @@ Photo sources are listed in `IMAGE_CREDITS.md`.
 
 Page titles and descriptions live in `src/data/seo.ts`. `npm run build` writes every page as HTML, plus `sitemap.xml` and `robots.txt`. Set `SITE_URL` on the server once the site has its own domain. A new page needs a route in `src/App.tsx` and an entry in `src/data/seo.ts`.
 
+## Deploy to Zoho Catalyst
+
+The site runs as the AppSail service `glory-tunes` in the `Glory-tunes-web` project (India data centre).
+
+```
+npm run package:catalyst     # builds .catalyst/ from the files tracked by git, plus the mail settings in .env
+cd .catalyst
+catalyst init --org <org_id> -p <project_id> --force -ni   # first time only
+catalyst deploy --only appsail:glory-tunes -ni
+```
+
+`.catalyst/` contains the mail password, so never commit or share it.
+
 ## Deploy to Google Cloud Run
 
 `.gcloudignore` keeps `.env` out of the upload. Store the app password in Secret Manager as `glory-tunes-smtp-pass`, then run:

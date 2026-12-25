@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { isDemoCatalogue, trackCategories, tracks, type TrackCategory } from '@/data/tracks'
+import { hasAudio, isDemoCatalogue, trackCategories, tracks, type TrackCategory } from '@/data/tracks'
 import { ButtonLink } from '@/components/ui/Button'
 import { CtaBand } from '@/components/ui/CtaBand'
 import { PageHero } from '@/components/ui/PageHero'
@@ -13,9 +13,9 @@ export default function Creations() {
   const visible = tracks.filter((t) => filter === 'All' || t.category === filter)
   return (
     <>
-      <PageHero lines={['Close your eyes.', 'Press play.']}>
+      <PageHero lines={hasAudio ? ['Close your eyes.', 'Press play.'] : ['Our first songs', 'are on their way.']}>
         <p>Browse by occasion and imagine your own names in the chorus.</p>
-        {isDemoCatalogue && <p className="mt-4 text-base text-champagne">Our catalogue is on its way. For now, every entry plays the same sample song.</p>}
+        {isDemoCatalogue && hasAudio && <p className="mt-4 text-base text-champagne">Our catalogue is on its way. For now, every entry plays the same sample song.</p>}
       </PageHero>
       <section className="shell min-h-[40rem] pb-24" aria-label="Song gallery">
         <div role="group" aria-label="Filter by category" className="no-scrollbar -mx-5 flex gap-2.5 overflow-x-auto px-5 py-1 sm:mx-0 sm:flex-wrap sm:px-0">

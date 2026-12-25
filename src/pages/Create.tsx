@@ -160,27 +160,27 @@ export default function Create() {
   const intro = step < REVIEW ? formSteps[step].intro : 'Have a last look. You can edit anything before you send it.'
 
   return (
-    <section className="relative min-h-screen overflow-hidden pt-32 pb-24 sm:pt-40">
+    <section className="relative min-h-screen overflow-clip pt-24 pb-10 sm:pb-24 sm:pt-40">
       <div className="aurora" />
       <Ribbon className="absolute top-20 left-1/2 w-[60rem] max-w-none -translate-x-1/2 opacity-25" />
       <div className="shell relative max-w-4xl!">
         <h1 className="display-lg text-center">Create Your Custom Song</h1>
-        <p className="mx-auto mt-4 max-w-lg text-center text-lg text-muted">Five short steps. Your answers stay in this tab until you send them.</p>
-        <div ref={card} className="mt-12 scroll-mt-24 rounded-card border border-white/10 bg-plum/90 p-5 shadow-glow sm:p-10">
+        <p className="mx-auto mt-3 max-w-lg text-center text-lg max-sm:text-base sm:mt-4 text-muted">Five short steps. Your answers stay in this tab until you send them.</p>
+        <div ref={card} className="mt-6 scroll-mt-20 rounded-card sm:mt-12 sm:scroll-mt-24 border border-white/10 bg-plum/90 p-5 shadow-glow sm:p-10">
           {status === 'sent' ? (
             <div role="status" className="py-14 text-center">
               <CircleCheck size={64} strokeWidth={1.4} className="mx-auto text-champagne" aria-hidden />
               <h2 className="mt-6 text-3xl font-medium sm:text-4xl">Your story is with us</h2>
               <p className="mx-auto mt-4 max-w-md text-lg text-muted">Thank you, {data.name.trim()}. We have received your request for {data.recipientName.trim()}'s song and will reply to {data.email.trim()}.</p>
-              <ButtonLink to="/creations" variant="outline" className="mt-9">Listen while you wait</ButtonLink>
+              <ButtonLink to="/creations" variant="outline" className="mt-9">See our creations</ButtonLink>
             </div>
           ) : (
             <form noValidate onSubmit={submit}>
               <Progress step={step} onSelect={goTo} />
               <AnimatePresence mode="wait" initial={false} onExitComplete={() => heading.current?.focus({ preventScroll: true })}>
-                <motion.div key={step} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.22 }} className="mt-8 min-h-72">
+                <motion.div key={step} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.22 }} className="mt-6 min-h-72 sm:mt-8">
                   <h2 ref={heading} tabIndex={-1} className="text-3xl font-medium outline-none">{step < REVIEW ? formSteps[step].title : 'Ready to send?'}</h2>
-                  <p className="mt-2 mb-8 text-muted">{intro}</p>
+                  <p className="mt-1 mb-6 text-muted sm:mt-2 sm:mb-8">{intro}</p>
                   {fields[step]}
                 </motion.div>
               </AnimatePresence>
@@ -191,9 +191,9 @@ export default function Create() {
                   <button type="button" onClick={copyAnswers} className="mt-2 min-h-11 underline underline-offset-4">{copied ? 'Copied to clipboard' : 'Copy my answers'}</button>
                 </FormAlert></div>
               )}
-              <div className="mt-10 flex flex-col-reverse gap-3 border-t border-line pt-6 sm:flex-row sm:justify-between">
-                {step > 0 ? <Button variant="outline" onClick={() => goTo(step - 1)} disabled={status === 'sending'}><ArrowLeft size={18} /> Previous</Button> : <span />}
-                <Button type="submit" disabled={status === 'sending'}>
+              <div className="z-10 mt-8 flex gap-3 border-t border-line pt-6 max-sm:sticky max-sm:bottom-0 max-sm:-mx-5 max-sm:-mb-5 max-sm:rounded-b-card max-sm:bg-plum max-sm:px-5 max-sm:pt-3 max-sm:pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:mt-10 sm:justify-between">
+                {step > 0 ? <Button variant="outline" onClick={() => goTo(step - 1)} disabled={status === 'sending'}><ArrowLeft size={18} /> <span className="max-sm:sr-only">Previous</span></Button> : <span className="max-sm:hidden" />}
+                <Button type="submit" disabled={status === 'sending'} className="max-sm:flex-1">
                   {status === 'sending' ? <><LoaderCircle size={18} className="animate-spin" /> Sending</> : step === REVIEW ? 'Send my request' : <>Next <ArrowRight size={18} /></>}
                 </Button>
               </div>

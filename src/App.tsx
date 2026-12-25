@@ -3,6 +3,7 @@ import { MotionConfig, motion } from 'framer-motion'
 import { Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
+import { TabBar } from '@/components/layout/TabBar'
 import { Ribbon } from '@/components/ui/Ribbon'
 import { getSeo } from '@/data/seo'
 import Home from '@/pages/Home'
@@ -70,7 +71,9 @@ function Shell() {
         <Footer />
       </Suspense>
       <div className={track ? 'h-32 md:h-28' : ''} />
+      <div className="h-[var(--tabbar,0px)]" />
       <PlayerBar />
+      <TabBar />
     </>
   )
 }

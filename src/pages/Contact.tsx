@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
-import { CircleCheck, LoaderCircle } from 'lucide-react'
+import { CircleCheck, LoaderCircle, Mail, MessageCircle, Phone } from 'lucide-react'
+import { site, whatsappUrl } from '@/config/site'
 import { occasions } from '@/data/songForm'
 import { sendInquiry } from '@/lib/inquiry'
 import { checkEmail, checkName, checkPhone, type Errors } from '@/lib/validation'
@@ -11,6 +12,24 @@ import { SocialLinks, WhatsAppCta } from '@/components/ui/Social'
 
 const empty = { name: '', email: '', phone: '', occasion: '', message: '' }
 type Key = keyof typeof empty
+
+/** One-tap ways to reach us, placed above the form on phones. */
+function QuickContact() {
+  const actions = [
+    { label: 'WhatsApp', icon: MessageCircle, href: whatsappUrl },
+    { label: 'Call', icon: Phone, href: site.phone && `tel:${site.phone.replace(/[^+\d]/g, '')}` },
+    { label: 'Email', icon: Mail, href: site.email && `mailto:${site.email}` },
+  ]
+  return (
+    <ul className="shell mb-6 flex gap-3 sm:hidden">
+      {actions.map(({ label, icon: Icon, href }) => href && (
+        <li key={label} className="flex-1">
+          <a href={href} {...(href.startsWith('http') && { target: '_blank', rel: 'noreferrer' })} className="flex flex-col items-center gap-2 rounded-card border border-line bg-plum py-4 font-display transition active:scale-95 active:border-orchid"><Icon size={22} className="text-champagne" aria-hidden />{label}</a>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 export default function Contact() {
   const [data, setData] = useState(empty)
@@ -44,10 +63,11 @@ export default function Contact() {
     <>
       <PageHero lines={['Say hello.', 'We are listening.']}>
         <p>Have a question, or not sure where to begin? Send us a message. If you already know the song you want, the request form is quicker.</p>
-        <ButtonLink to="/create" variant="outline" className="mt-7">Go to the song request form</ButtonLink>
+        <ButtonLink to="/create" variant="outline" className="mt-5 sm:mt-7">Go to the song request form</ButtonLink>
       </PageHero>
-      <section className="shell grid gap-12 pb-28 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
-        <div className="rounded-card border border-line bg-plum p-6 sm:p-10">
+      <QuickContact />
+      <section className="shell grid gap-10 pb-16 sm:gap-12 sm:pb-28 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
+        <div className="rounded-card border border-line bg-plum p-5 sm:p-10">
           {status === 'sent' ? (
             <div role="status" className="py-16 text-center">
               <CircleCheck size={56} strokeWidth={1.5} className="mx-auto text-champagne" aria-hidden />
@@ -72,7 +92,7 @@ export default function Contact() {
           )}
         </div>
         <aside className="space-y-10 lg:pt-10">
-          <div><h2 className="mb-4 text-2xl font-medium">Prefer to chat?</h2><WhatsAppCta /></div>
+          <div className="max-sm:hidden"><h2 className="mb-4 text-2xl font-medium">Prefer to chat?</h2><WhatsAppCta /></div>
           <div><h2 className="mb-2 text-2xl font-medium">Contact details</h2><ContactLines /></div>
           <div><h2 className="mb-4 text-2xl font-medium">Follow along</h2><SocialLinks /></div>
         </aside>

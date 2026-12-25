@@ -28,7 +28,7 @@
 @custom-variant short (@media (max-height: 600px));
 
 @layer base {
-  html { scroll-behavior: smooth; background: var(--color-ink); color-scheme: dark; }
+  html { scroll-padding-bottom: calc(var(--tabbar, 0px) + 1rem); -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; background: var(--color-ink); color-scheme: dark; }
   body { @apply bg-ink font-sans text-ivory antialiased; overflow-x: clip; }
   h1, h2, h3 { @apply font-display text-balance; }
   p { text-wrap: pretty; }
@@ -37,11 +37,23 @@
   button { cursor: pointer; }
 }
 
-@utility shell { @apply mx-auto w-full max-w-[78rem] px-5 sm:px-8; }
-@utility section { @apply py-20 sm:py-28; }
+@utility shell {
+  @apply mx-auto w-full max-w-[78rem];
+  /* Clears the notch when a phone is held sideways */
+  padding-inline: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  @variant sm { padding-inline: max(2rem, env(safe-area-inset-left), env(safe-area-inset-right)); }
+}
+@utility section { @apply py-14 sm:py-28; }
 @utility display-lg { @apply font-display text-4xl leading-[1.08] font-medium tracking-[-0.025em] sm:text-5xl lg:text-6xl; }
 @utility glass { @apply border border-white/10 bg-plum/70 backdrop-blur-xl; }
 @utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+/* Phone tab bar. Pages without one (or wider screens) leave --tabbar unset. */
+.tab-bar { display: none; }
+@media (max-width: 47.99rem) and (orientation: portrait) {
+  .tab-bar { display: block; }
+  :root:has(.tab-bar) { --tabbar: calc(4rem + env(safe-area-inset-bottom)); }
+}
 
 /* Karaoke fill: each line is sung in, like lyrics on a screen */
 .karaoke {

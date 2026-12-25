@@ -27,7 +27,7 @@ const statFile = (file) => {
 /** Public address used in canonical links, share previews and the sitemap. */
 function siteUrl(req) {
   if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/+$/, '')
-  const host = /^[a-z\d.-]+(:\d+)?$/i.test(req.headers.host ?? '') ? req.headers.host : 'localhost'
+  const host = /^[a-z\d.-]+(:\d+)?$/i.test(req.headers.host ?? '') ? req.headers.host.replace(/:443$/, '') : 'localhost'
   return `${/^(localhost|127\.)/.test(host) ? 'http' : 'https'}://${host}`
 }
 
@@ -117,7 +117,7 @@ async function serveStatic(req, res) {
   stream.pipe(res)
 }
 
-const port = Number(process.env.PORT) || 8080
+const port = Number(process.env.X_ZOHO_CATALYST_LISTEN_PORT || process.env.PORT) || 8080
 createServer((req, res) => {
   if (req.url.split('?')[0] === '/api/inquiry') return handleInquiry(req, res)
   if (req.method !== 'GET' && req.method !== 'HEAD') return res.writeHead(405).end()

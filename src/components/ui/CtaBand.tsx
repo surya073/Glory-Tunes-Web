@@ -6,7 +6,7 @@ import { FloatingNotes } from './Ribbon'
 
 export function CtaBand() {
   return (
-    <section className="relative isolate overflow-hidden py-28 sm:py-40">
+    <section className="relative isolate overflow-hidden py-20 sm:py-40">
       <Photo name="cta" alt="" className="absolute inset-0 -z-10" />
       <div className="absolute inset-0 -z-10 bg-linear-to-b from-ink via-ink/65 to-ink" />
       <FloatingNotes />

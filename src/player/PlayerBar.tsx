@@ -33,7 +33,7 @@ export function PlayerBar() {
     <AnimatePresence>
       {track && (
         <motion.section
-          aria-label="Music player" className="fixed inset-x-0 bottom-0 z-40 p-2 sm:p-4"
+          aria-label="Music player" className="fixed inset-x-0 bottom-[var(--tabbar,0px)] z-30 p-2 max-md:portrait:pb-5 sm:p-4"
           initial={{ y: '110%' }} animate={{ y: 0 }} exit={{ y: '110%' }} transition={{ type: 'spring', damping: 30, stiffness: 260 }}
         >
           <div className="mx-auto grid max-w-5xl grid-cols-[1fr_auto] items-center gap-x-3 rounded-2xl border border-white/10 bg-plum/95 p-3 shadow-glow backdrop-blur-xl md:grid-cols-[15rem_1fr_auto] md:gap-x-6">

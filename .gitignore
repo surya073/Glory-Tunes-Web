@@ -6,3 +6,6 @@ dist
 
 # Personal song: do not publish until the couple has agreed. Delete this line to include it.
 public/audio/sample-1.mp3
+
+# Catalyst deploy package (contains the mail password)
+.catalyst

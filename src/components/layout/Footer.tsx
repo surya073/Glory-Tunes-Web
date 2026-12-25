@@ -17,16 +17,16 @@ export function ContactLines() {
 export function Footer() {
   return (
     <footer className="relative border-t border-line/60 bg-ink">
-      <div className="shell grid gap-x-8 gap-y-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.5fr_1fr]">
+      <div className="shell grid gap-x-8 gap-y-9 py-12 sm:gap-y-12 sm:py-16 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.5fr_1fr]">
         <div>
-          <img src="/images/logo.webp" alt="Glory Tunes Custom Songs" width={842} height={520} loading="lazy" className="-ml-3 h-32 w-auto" />
+          <img src="/images/logo.webp" alt="Glory Tunes Custom Songs" width={842} height={520} loading="lazy" className="-ml-3 h-24 w-auto sm:h-32" />
           <p className="mt-5 max-w-xs text-muted">{site.description}</p>
         </div>
         <nav aria-label="Footer">
           <h2 className="mb-3 text-lg font-medium">Explore</h2>
-          <ul>{navLinks.map(({ to, label }) => <li key={to}><Link to={to} className={link}>{label}</Link></li>)}</ul>
+          <ul className="max-sm:columns-2">{navLinks.map(({ to, label }) => <li key={to}><Link to={to} className={link}>{label}</Link></li>)}</ul>
         </nav>
-        <nav aria-label="Services">
+        <nav aria-label="Services" className="max-sm:hidden">
           <h2 className="mb-3 text-lg font-medium">Our services</h2>
           <ul className="gap-x-6 sm:columns-2">{services.map((s) => <li key={s.id} className="break-inside-avoid"><Link to={`/services#${s.id}`} className={link}>{s.title.replace(/ Songs$/, '')}</Link></li>)}</ul>
         </nav>

@@ -44,7 +44,7 @@ export function ChoiceField({ label, name, options, value, error, onValue, class
       <legend className="mb-3 font-display font-medium">{label}</legend>
       <div className="flex flex-wrap gap-2.5">
         {options.map((option) => (
-          <label key={option} className="cursor-pointer rounded-full border border-line bg-ink/60 px-4 py-2.5 text-[0.95rem] transition-colors hover:border-orchid has-checked:border-orchid has-checked:bg-violet has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-champagne">
+          <label key={option} className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-line bg-ink/60 px-4 py-2 select-none active:scale-95 text-[0.95rem] transition-colors hover:border-orchid has-checked:border-orchid has-checked:bg-violet has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-champagne">
             <input type="radio" name={name} value={option} checked={value === option} onChange={() => onValue(option)} className="sr-only" aria-invalid={Boolean(error)} />
             {option}
           </label>

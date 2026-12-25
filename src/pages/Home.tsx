@@ -1,5 +1,5 @@
 import { reasons } from '@/data/content'
-import { tracks } from '@/data/tracks'
+import { hasAudio, tracks } from '@/data/tracks'
 import { Hero } from '@/components/home/Hero'
 import { Process } from '@/components/home/Process'
 import { ServicesBento } from '@/components/home/ServicesBento'
@@ -38,12 +38,12 @@ function FeaturedCreations() {
       <div className="shell">
         <Reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <h2 className="display-lg">Press play</h2>
-            <p className="mt-4 max-w-md text-lg text-muted">Put your headphones on and hear what a story can sound like.</p>
+            <h2 className="display-lg">{hasAudio ? 'Press play' : 'Our creations'}</h2>
+            <p className="mt-4 max-w-md text-lg text-muted">{hasAudio ? 'Put your headphones on and hear what a story can sound like.' : 'A first look at our collection. The songs themselves are on their way.'}</p>
           </div>
           <ButtonLink to="/creations" variant="outline" className="shrink-0">All creations</ButtonLink>
         </Reveal>
-        <ul className="no-scrollbar -mx-5 mt-12 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:scroll-px-8 sm:px-8">
+        <ul className="no-scrollbar -mx-5 mt-7 flex snap-x sm:mt-12 snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:scroll-px-8 sm:px-8">
           {tracks.map((track, i) => <Reveal as="li" key={track.id} index={Math.min(i, 3)} className="w-72 shrink-0 snap-start"><TrackCard track={track} /></Reveal>)}
         </ul>
       </div>
@@ -55,17 +55,17 @@ function WhyUs() {
   return (
     <section className="section relative overflow-hidden">
       <div className="aurora" />
-      <div className="shell relative grid gap-12 lg:grid-cols-[1fr_1.7fr] lg:gap-20">
+      <div className="shell relative grid gap-8 sm:gap-12 lg:grid-cols-[1fr_1.7fr] lg:gap-20">
         <Reveal className="lg:sticky lg:top-32 lg:self-start">
           <h2 className="display-lg">Why choose Glory Tunes?</h2>
           <p className="mt-5 text-lg text-muted">Because a playlist can set the mood, but only your own song can tell your story.</p>
         </Reveal>
         <ul className="grid gap-x-10 sm:grid-cols-2">
           {reasons.map(({ icon: Icon, title, text }, i) => (
-            <Reveal as="li" key={title} index={i % 2} className="border-t border-line py-8">
-              <Icon size={30} strokeWidth={1.5} className="text-champagne" aria-hidden />
-              <h3 className="mt-5 text-xl font-medium">{title}</h3>
-              <p className="mt-2 text-muted">{text}</p>
+            <Reveal as="li" key={title} index={i % 2} className="border-t border-line py-5 max-sm:grid max-sm:grid-cols-[auto_1fr] max-sm:gap-x-4 sm:py-8">
+              <Icon size={30} strokeWidth={1.5} className="row-span-2 mt-0.5 text-champagne" aria-hidden />
+              <h3 className="text-xl font-medium sm:mt-5">{title}</h3>
+              <p className="mt-1 text-muted sm:mt-2">{text}</p>
             </Reveal>
           ))}
         </ul>

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
-import { tracks } from '@/data/tracks'
+import { hasAudio, tracks } from '@/data/tracks'
 import { ButtonLink } from '@/components/ui/Button'
 import { KaraokeLines } from '@/components/ui/Karaoke'
 import { FloatingNotes, Ribbon } from '@/components/ui/Ribbon'
@@ -12,7 +12,7 @@ const rise = (delay: number) => ({ initial: { opacity: 0, y: 24 }, animate: { op
 
 export function Hero() {
   const player = usePlayer()
-  const sample = tracks[0]
+  const sample = tracks.find((t) => t.audio) ?? tracks[0]
   const playing = player.track?.id === sample.id && player.status === 'playing'
   return (
     <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden">
@@ -26,7 +26,7 @@ export function Hero() {
       <Ribbon className="absolute top-[11%] -right-28 -z-10 w-[30rem] opacity-75 mix-blend-screen sm:-right-16 sm:w-[36rem] lg:top-[11%] lg:-right-20 lg:w-[44rem] lg:opacity-90 short:opacity-30!" />
       <FloatingNotes />
 
-      <div className="shell flex flex-col gap-10 pt-32 pb-12 short:gap-6 short:pt-24 sm:pb-16 lg:flex-row lg:items-end lg:justify-between">
+      <div className="shell flex flex-col gap-10 pt-32 pb-[calc(var(--tabbar,0px)+2.5rem)] short:gap-6 short:pt-24 sm:pb-16 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-3xl">
           <h1 className="font-display text-[clamp(2.6rem,min(8.2vw,11svh),6.25rem)] leading-[1] font-medium tracking-[-0.035em]">
             <KaraokeLines lines={['Your Story.', 'Your Emotions.', 'Your Song.']} />
@@ -39,14 +39,14 @@ export function Hero() {
             <ButtonLink to="/creations" variant="outline">Explore Our Creations</ButtonLink>
           </motion.div>
         </div>
-        <motion.div {...rise(0.9)} className="glass flex w-full items-center gap-4 rounded-card p-4 sm:w-auto sm:min-w-72">
+        {hasAudio && <motion.div {...rise(0.9)} className="glass flex w-full items-center gap-4 rounded-card p-4 sm:w-auto sm:min-w-72">
           <PlayButton track={sample} />
           <div className="flex-1">
             <p className="font-display font-medium">Hear a sample</p>
             <p className="text-sm text-muted">{sample.category} song, {sample.style.toLowerCase()}</p>
           </div>
           <Equalizer playing={playing} />
-        </motion.div>
+        </motion.div>}
       </div>
     </section>
   )

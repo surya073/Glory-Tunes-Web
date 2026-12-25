@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { navLinks } from '@/config/site'
 import { ButtonLink } from '@/components/ui/Button'
+import { WhatsAppCta } from '@/components/ui/Social'
 
 export function Header() {
   const [open, setOpen] = useState(false)
@@ -69,7 +70,7 @@ export function Header() {
                 </motion.li>
               ))}
             </ul>
-            <ButtonLink to="/create" className="mt-8 w-full">Create Your Song</ButtonLink>
+            <div className="mt-8 grid gap-3"><ButtonLink to="/create">Create Your Song</ButtonLink><WhatsAppCta /></div>
           </motion.nav>
         )}
       </AnimatePresence>

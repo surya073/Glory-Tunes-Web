@@ -12,7 +12,7 @@ export function Process() {
     <section className="section relative overflow-hidden bg-plum">
       <div className="shell">
         <Reveal><h2 className="display-lg max-w-2xl">From your memory to their headphones</h2></Reveal>
-        <ol ref={ref} className="relative mt-14 grid gap-10 pl-16 lg:mt-20 lg:grid-cols-4 lg:gap-8 lg:pl-0">
+        <ol ref={ref} className="relative mt-9 grid gap-7 pl-16 sm:mt-14 sm:gap-10 lg:mt-20 lg:grid-cols-4 lg:gap-8 lg:pl-0">
           <svg viewBox="0 0 1000 120" preserveAspectRatio="none" fill="none" aria-hidden className="absolute inset-x-0 top-0 hidden h-30 w-full lg:block">
             <path d="M0 60C42 0 83 0 125 60S208 120 250 60S333 0 375 60S458 120 500 60S583 0 625 60S708 120 750 60S833 0 875 60S958 120 1000 60" stroke="#37254f" strokeWidth="2" vectorEffect="non-scaling-stroke" />
             <motion.path style={{ pathLength: scrollYProgress }} d="M0 60C42 0 83 0 125 60S208 120 250 60S333 0 375 60S458 120 500 60S583 0 625 60S708 120 750 60S833 0 875 60S958 120 1000 60" stroke="#c64ff7" strokeWidth="3" />
@@ -26,7 +26,7 @@ export function Process() {
             </Reveal>
           ))}
         </ol>
-        <Reveal className="mt-14 lg:text-center"><ButtonLink to="/how-it-works" variant="outline">See the full journey</ButtonLink></Reveal>
+        <Reveal className="mt-9 sm:mt-14 lg:text-center"><ButtonLink to="/how-it-works" variant="outline">See the full journey</ButtonLink></Reveal>
       </div>
     </section>
   )

@@ -21,9 +21,12 @@ export function Testimonials() {
             <button type="button" className={arrow} onClick={() => go(1)} aria-label="Next review"><ArrowRight size={20} /></button>
           </div>
         </div>
-        <div className="mt-12 min-h-80 sm:min-h-72" aria-live="polite">
+        <div className="mt-8 min-h-64 sm:mt-12 sm:min-h-72" aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
-            <motion.figure key={index} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.3 }}>
+            <motion.figure
+              key={index} drag="x" dragSnapToOrigin dragConstraints={{ left: 0, right: 0 }} dragElastic={0.25}
+              onDragEnd={(_, { offset }) => { if (Math.abs(offset.x) > 60) go(offset.x < 0 ? 1 : -1) }}
+              initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.3 }}>
               {current.placeholder && <p className="mb-5 inline-block rounded-full border border-dashed border-gold px-4 py-1.5 text-sm text-champagne">Placeholder, not a real review</p>}
               <blockquote className="max-w-4xl font-display text-2xl leading-snug sm:text-4xl">{current.quote}</blockquote>
               <figcaption className="mt-7 text-muted"><span className="text-ivory">{current.name}</span>, {current.occasion}</figcaption>

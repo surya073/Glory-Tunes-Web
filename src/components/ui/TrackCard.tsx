@@ -18,7 +18,7 @@ export function TrackCard({ track, className = '' }: { track: Track; className?:
   return (
     <div className={`group relative flex h-full flex-col overflow-hidden rounded-card border bg-plum transition-colors duration-300 ${active ? 'border-orchid' : 'border-line hover:border-orchid/60'} ${className}`}>
       <div className="relative">
-        <Photo name={track.cover} alt={`Cover art for ${track.title}`} className="aspect-square" imgClassName="transition-transform duration-700 group-hover:scale-105" />
+        <Photo name={track.cover} alt={`Cover art for ${track.title}`} className="aspect-16/10 sm:aspect-square" imgClassName="transition-transform duration-700 group-hover:scale-105" />
         <div className="absolute inset-0 bg-linear-to-t from-plum via-transparent to-transparent" />
         <div className="absolute inset-x-5 bottom-4 flex items-end justify-between">
           {active ? <Equalizer playing={player.status === 'playing'} /> : <span />}

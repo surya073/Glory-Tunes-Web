@@ -16,10 +16,10 @@ export function ServicesBento() {
           <Link to="/services" className="group inline-flex min-h-11 shrink-0 items-center gap-2 font-display text-champagne">See all services <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" /></Link>
         </Reveal>
         {/* Swipeable row on phones, mosaic on larger screens */}
-        <ul className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto max-sm:-mx-5 max-sm:scroll-px-5 max-sm:px-5 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-12">
+        <ul className="no-scrollbar mt-7 flex snap-x sm:mt-12 snap-mandatory gap-4 overflow-x-auto max-sm:-mx-5 max-sm:scroll-px-5 max-sm:px-5 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-12">
           {featuredServices.map((service, i) => (
             <Reveal as="li" key={service.id} index={i % 3} className={`w-[80vw] shrink-0 snap-start sm:w-auto ${spans[i]}`}>
-              <Link to={requestUrl(service)} className="group relative flex h-96 flex-col justify-end overflow-hidden rounded-card border border-line p-6 transition duration-500 hover:border-orchid hover:shadow-glow lg:h-[25rem]">
+              <Link to={requestUrl(service)} className="group relative flex h-80 flex-col sm:h-96 justify-end overflow-hidden rounded-card border border-line p-6 transition duration-500 hover:border-orchid hover:shadow-glow lg:h-[25rem]">
                 <Photo name={service.image} alt={service.alt} focus={service.focus} className="absolute inset-0" imgClassName="transition-transform duration-700 group-hover:scale-107" />
                 <span className="absolute inset-0 bg-linear-to-t from-ink via-ink/55 via-45% to-transparent" />
                 <span className="absolute inset-0 bg-linear-to-t from-violet/70 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
