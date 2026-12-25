@@ -94,6 +94,13 @@
 .slider::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: var(--color-ivory); }
 .slider::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--color-ivory); }
 
+/* Phones: constant background motion and live blur make scrolling stutter, so the look stays but holds still */
+@media (max-width: 63.99rem) {
+  .aurora::before, .aurora::after, .ribbon-light { animation: none; }
+  .ribbon-light { display: none; }
+  *, ::before, ::after { backdrop-filter: none !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

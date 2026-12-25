@@ -10,7 +10,7 @@ export function TabBar() {
   const { pathname } = useLocation()
   if (pathname === '/create') return null
   return (
-    <nav aria-label="Quick links" className="tab-bar fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-ink/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl">
+    <nav aria-label="Quick links" className="tab-bar fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-ink pb-[env(safe-area-inset-bottom)]">
       <ul className="grid h-16 grid-cols-5">
         <li><NavLink to="/" className={tab}><House size={21} aria-hidden />Home</NavLink></li>
         <li><NavLink to="/services" className={tab}><LayoutGrid size={21} aria-hidden />Services</NavLink></li>

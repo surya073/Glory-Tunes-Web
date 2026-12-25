@@ -39,7 +39,7 @@ export default function Services() {
             {/* Phones get a compact list that opens on tap */}
             <h2 className="sm:hidden">
               <button type="button" onClick={() => toggle(service.id)} aria-expanded={open.includes(service.id)} aria-controls={`${service.id}-details`} className="flex w-full items-center gap-4 p-3 text-left active:bg-plum-2">
-                <Photo name={service.image} alt="" focus={service.focus} className="size-18 shrink-0 rounded-xl" />
+                <Photo name={`thumbs/${service.image}`} alt="" focus={service.focus} className="size-18 shrink-0 rounded-xl" />
                 <span className="min-w-0 flex-1">
                   <span className="block text-lg leading-snug font-medium">{service.title}</span>
                   <span className="mt-0.5 line-clamp-2 font-sans text-sm text-muted">{service.short}</span>

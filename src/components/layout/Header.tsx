@@ -38,7 +38,7 @@ export function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <div className={`relative z-10 border-b transition-colors duration-300 ${scrolled || open ? 'border-white/10 bg-ink/90 backdrop-blur-xl' : 'border-transparent'}`}>
+      <div className={`relative z-10 border-b transition-colors duration-300 ${scrolled || open ? 'border-white/10 bg-ink backdrop-blur-xl lg:bg-ink/90' : 'border-transparent'}`}>
         <div className="shell flex h-18 items-center justify-between gap-4 sm:h-20">
           <Link to="/" className="flex items-center gap-3" aria-label="Glory Tunes home">
             <img src="/images/mark.webp" alt="" width={708} height={300} className="h-8 w-auto sm:h-10" />
