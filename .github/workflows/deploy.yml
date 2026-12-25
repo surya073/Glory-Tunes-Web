@@ -1,0 +1,55 @@
+# Updates the Catalyst site on every push to main.
+# Secrets needed: CATALYST_TOKEN, SMTP_USER, SMTP_PASS, INQUIRY_TO
+name: Deploy to Catalyst
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+
+env:
+  URL: https://glory-tunes-50049456340.development.catalystappsail.in
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build the package
+        run: npm run package:catalyst
+        env:
+          SMTP_HOST: smtp.gmail.com
+          SMTP_PORT: 465
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          INQUIRY_TO: ${{ secrets.INQUIRY_TO }}
+      - run: npm install --global --ignore-scripts zcatalyst-cli@1.29.1
+      - name: Deploy
+        working-directory: .catalyst
+        run: |
+          set -o pipefail
+          catalyst deploy --only appsail:glory-tunes --org 60102463060 -p 70701000000013059 -ni 2>&1 | tee deploy.log
+          grep -q "DEPLOYMENT SUCCESSFUL" deploy.log
+        env:
+          CATALYST_TOKEN: ${{ secrets.CATALYST_TOKEN }}
+          CATALYST_ACTIVE_DC: in
+      - name: Check the live site
+        run: |
+          file=$(grep -oE '/assets/index-[^"]+\.js' .catalyst/appsail/build/dist/index.html | head -1)
+          for i in 1 2 3 4 5 6; do
+            curl -fsS "$URL/" | grep -q "$file" && echo "Live: $file" && exit 0
+            sleep 10
+          done
+          echo "The live site does not show the new version"; exit 1

@@ -54,11 +54,13 @@ The site runs as the AppSail service `glory-tunes` in the `Glory-tunes-web` proj
 ```
 npm run package:catalyst     # builds .catalyst/ from the files tracked by git, plus the mail settings in .env
 cd .catalyst
-catalyst init --org <org_id> -p <project_id> --force -ni   # first time only
 catalyst deploy --only appsail:glory-tunes -ni
 ```
 
 `.catalyst/` contains the mail password, so never commit or share it.
+
+Every push to `main` does this automatically (`.github/workflows/deploy.yml`). It uses the repository secrets
+`CATALYST_TOKEN`, `SMTP_USER`, `SMTP_PASS` and `INQUIRY_TO`.
 
 ## Deploy to Google Cloud Run
 

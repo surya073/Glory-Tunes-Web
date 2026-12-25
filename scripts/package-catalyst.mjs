@@ -43,6 +43,16 @@ writeFileSync(path.join(app, 'app-config.json'), JSON.stringify({
   command: 'node server/index.mjs', build_path: build, stack: 'node22', memory: 256, catalyst_auth: false, env_variables: env, scripts: {},
 }, null, 2))
 writeFileSync(path.join(out, 'catalyst.json'), JSON.stringify({ appsail: [{ name: 'glory-tunes', source: 'appsail' }] }, null, 2))
+// Links the folder to the project, as `catalyst init` would; that command is blocked in CI.
+writeFileSync(path.join(out, '.catalystrc'), JSON.stringify({
+  defaults: { project: 1, env: 1 },
+  actives: { project: 1, env: 1 },
+  projects: [{
+    idx: 1, id: '70701000000013059', name: 'Glory-tunes-web', timezone: 'Asia/Kolkata',
+    domain: { id: '50049456340', name: 'glory-tunes-web-60102463060.development' },
+    env: [{ idx: 1, id: '60102463060', name: 'Development', type: 3 }],
+  }],
+}, null, 2))
 
 rmSync(path.join(source, 'node_modules'), { force: true })
 rmSync(source, { recursive: true, force: true })
