@@ -57,3 +57,9 @@ export const testimonials = [
   { quote: 'This space is reserved for a couple’s review of the song made for their wedding day.', name: 'Customer name', occasion: 'Wedding song', placeholder: true },
   { quote: 'This space is reserved for a review from someone who surprised their parents with an anniversary song.', name: 'Customer name', occasion: 'Anniversary song', placeholder: true },
 ]
+
+/** Shown beside the logo while scrolling, after "A song for your". Keep each one short. */
+export const songForYour = [
+  'life partner 💍', 'best friend 🤗', 'mom ❤️', 'dad 💪', 'little one 👶', 'sister 🎀', 'brother 😎',
+  'grandparents 🌸', 'first love 💘', 'wedding day 💒', 'birthday star 🎂', 'anniversary 🥂', 'big proposal 💐',
+]

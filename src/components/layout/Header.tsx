@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { navLinks } from '@/config/site'
 import { ButtonLink } from '@/components/ui/Button'
+import { BrandText } from './BrandText'
 import { WhatsAppCta } from '@/components/ui/Social'
 
 export function Header() {
@@ -40,9 +41,9 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div className={`relative z-10 border-b transition-colors duration-300 ${scrolled || open ? 'border-white/10 bg-ink backdrop-blur-xl lg:bg-ink/90' : 'border-transparent'}`}>
         <div className="shell flex h-18 items-center justify-between gap-4 sm:h-20">
-          <Link to="/" className="flex items-center gap-3" aria-label="Glory Tunes home">
-            <img src="/images/mark.webp" alt="" width={708} height={300} className="h-8 w-auto sm:h-10" />
-            <span className="font-display text-xl font-semibold tracking-tight whitespace-nowrap">Glory Tunes</span>
+          <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Glory Tunes home">
+            <img src="/images/mark.webp" alt="" width={708} height={300} className="h-8 w-auto shrink-0 sm:h-10" />
+            <BrandText />
           </Link>
           <nav aria-label="Main" className="hidden gap-6 lg:flex xl:gap-8">
             {navLinks.map(({ to, label }) => (
