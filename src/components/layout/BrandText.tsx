@@ -54,7 +54,7 @@ export function BrandText() {
         >
           {phrase ? (
             <>
-              <span className="text-xs leading-tight text-muted">A song for your</span>
+              <span className="text-[0.65rem] leading-tight text-muted">A song for your</span>
               <span className="text-[1.05rem] leading-tight font-semibold tracking-tight text-champagne">{phrase}</span>
             </>
           ) : <span className="text-xl font-semibold tracking-tight">{site.name}</span>}
