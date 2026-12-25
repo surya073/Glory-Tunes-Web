@@ -4,6 +4,7 @@ import { Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
 import { Ribbon } from '@/components/ui/Ribbon'
+import { getSeo } from '@/data/seo'
 import Home from '@/pages/Home'
 import { PlayerBar } from '@/player/PlayerBar'
 import { PlayerProvider, usePlayer } from '@/player/PlayerContext'
@@ -16,9 +17,12 @@ const Contact = lazy(() => import('@/pages/Contact'))
 const Create = lazy(() => import('@/pages/Create'))
 const NotFound = lazy(() => import('@/pages/NotFound'))
 
-const titles: Record<string, string> = {
-  '/': 'Custom songs made from your story', '/about': 'About Us', '/services': 'Our Services', '/how-it-works': 'How It Works',
-  '/creations': 'Our Creations', '/contact': 'Contact', '/create': 'Create Your Song',
+/** Keeps the head right while visitors move between pages; prerendering sets the first one. */
+function updateHead(path: string) {
+  const { title, description } = getSeo(path)
+  document.title = title
+  document.querySelector('meta[name="description"]')?.setAttribute('content', description)
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href', window.location.origin + path)
 }
 
 function PageLoader() {
@@ -33,7 +37,7 @@ function ScrollManager() {
   useEffect(() => {
     const samePage = lastPath.current === pathname
     lastPath.current = pathname
-    document.title = `Glory Tunes | ${titles[pathname] ?? 'Page not found'}`
+    updateHead(pathname)
     const target = hash && document.getElementById(hash.slice(1))
     if (target) target.scrollIntoView({ behavior: samePage ? 'auto' : 'instant' })
     // On back, forward and reload the browser restores the old position itself.

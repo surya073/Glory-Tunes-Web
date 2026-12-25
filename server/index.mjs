@@ -1,7 +1,10 @@
 import { createReadStream, existsSync, statSync } from 'node:fs'
+import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { gzip } from 'node:zlib'
+import { promisify } from 'node:util'
 import { handleInquiry } from './inquiry.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -12,6 +15,7 @@ if (existsSync(envFile)) process.loadEnvFile(envFile)
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
   '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml',
+  '.jpg': 'image/jpeg', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8',
   '.woff2': 'font/woff2', '.mp3': 'audio/mpeg',
 }
 
@@ -20,10 +24,46 @@ const statFile = (file) => {
   return stat?.isFile() ? stat : null
 }
 
-function serveStatic(req, res) {
+/** Public address used in canonical links, share previews and the sitemap. */
+function siteUrl(req) {
+  if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/+$/, '')
+  const host = /^[a-z\d.-]+(:\d+)?$/i.test(req.headers.host ?? '') ? req.headers.host : 'localhost'
+  return `${/^(localhost|127\.)/.test(host) ? 'http' : 'https'}://${host}`
+}
+
+const compress = promisify(gzip)
+const gzipCache = new Map()
+
+/** HTML, scripts, styles and the sitemap: filled in with the site address and gzipped. */
+async function serveText(req, res, file, status) {
+  const immutable = file.startsWith(path.join(dist, 'assets') + path.sep)
+  const useGzip = /\bgzip\b/.test(req.headers['accept-encoding'] ?? '')
+  let body = useGzip ? gzipCache.get(file) : undefined
+  if (!body) {
+    const source = await readFile(file)
+    body = immutable ? source : Buffer.from(source.toString('utf8').replaceAll('%SITE_URL%', siteUrl(req)))
+    if (useGzip) body = await compress(body)
+    // Only fixed build files are cached; pages can differ by address.
+    if (useGzip && immutable) gzipCache.set(file, body)
+  }
+  res.writeHead(status, {
+    'Content-Type': TYPES[path.extname(file)],
+    'Content-Length': body.length,
+    'Cache-Control': immutable ? 'public, max-age=31536000, immutable' : 'no-cache',
+    'X-Content-Type-Options': 'nosniff',
+    Vary: 'Accept-Encoding',
+    ...(useGzip && { 'Content-Encoding': 'gzip' }),
+  })
+  res.end(req.method === 'HEAD' ? undefined : body)
+}
+
+async function serveStatic(req, res) {
   let pathname
+  let search
   try {
-    pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
+    const url = new URL(req.url, 'http://localhost')
+    pathname = decodeURIComponent(url.pathname)
+    search = url.search
   } catch {
     return res.writeHead(400).end()
   }
@@ -32,16 +72,23 @@ function serveStatic(req, res) {
 
   let stat = statFile(file)
   if (!stat) {
-    // Page routes such as /services fall back to the app; missing files are real 404s.
-    if (path.extname(pathname)) return res.writeHead(404).end('Not found')
-    file = path.join(dist, 'index.html')
-    stat = statFile(file)
-    if (!stat) return res.writeHead(500).end('Run "npm run build" first.')
+    // Pages are prerendered as <route>/index.html. Each has one address, without a trailing slash.
+    const page = path.join(file, 'index.html')
+    if (!path.extname(pathname) && statFile(page)) {
+      if (pathname !== '/' && pathname.endsWith('/')) {
+        return res.writeHead(301, { Location: `/${path.relative(dist, file).split(path.sep).join('/')}${search}` }).end()
+      }
+      return serveText(req, res, page, 200)
+    }
+    const missing = path.join(dist, '404.html')
+    if (!statFile(missing)) return res.writeHead(500).end('Run "npm run build" first.')
+    return path.extname(pathname) ? res.writeHead(404).end('Not found') : serveText(req, res, missing, 404)
   }
+  if (/\.(html|js|css|xml|txt)$/.test(file)) return serveText(req, res, file, 200)
 
   const headers = {
     'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream',
-    'Cache-Control': pathname.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache',
+    'Cache-Control': pathname.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'public, max-age=86400',
     'Last-Modified': stat.mtime.toUTCString(),
     'X-Content-Type-Options': 'nosniff',
     'Accept-Ranges': 'bytes',
@@ -74,7 +121,11 @@ const port = Number(process.env.PORT) || 8080
 createServer((req, res) => {
   if (req.url.split('?')[0] === '/api/inquiry') return handleInquiry(req, res)
   if (req.method !== 'GET' && req.method !== 'HEAD') return res.writeHead(405).end()
-  serveStatic(req, res)
+  serveStatic(req, res).catch((error) => {
+    console.error('Request failed:', error.message)
+    if (!res.headersSent) res.writeHead(500)
+    res.end()
+  })
 }).listen(port, () => {
   console.log(`Glory Tunes running at http://localhost:${port}`)
   if (!process.env.SMTP_USER || !process.env.SMTP_PASS) console.warn('SMTP_USER / SMTP_PASS are not set: inquiry emails are disabled.')

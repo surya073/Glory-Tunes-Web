@@ -43,6 +43,10 @@ ffmpeg -i input.mp3 -map 0:a -map_metadata -1 -c copy public/audio/song.mp3
 
 Photo sources are listed in `IMAGE_CREDITS.md`.
 
+## SEO
+
+Page titles and descriptions live in `src/data/seo.ts`. `npm run build` writes every page as HTML, plus `sitemap.xml` and `robots.txt`. Set `SITE_URL` on the server once the site has its own domain. A new page needs a route in `src/App.tsx` and an entry in `src/data/seo.ts`.
+
 ## Deploy to Google Cloud Run
 
 `.gcloudignore` keeps `.env` out of the upload. Store the app password in Secret Manager as `glory-tunes-smtp-pass`, then run:

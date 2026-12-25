@@ -9,12 +9,12 @@ export const site = {
   /** Shown publicly, e.g. 'hello@example.com' */
   email: 'glorytunes.in@gmail.com' as string | null,
   /** Shown publicly, e.g. '+91 90000 00000' */
-  phone: null as string | null,
+  phone: '+91 97901 83513' as string | null,
   /** Digits only, with country code, e.g. '919000000000' */
   whatsapp: '919790183513' as string | null,
   social: {
     Instagram: 'https://www.instagram.com/glorytunes_/' as string | null,
-    Facebook: null as string | null,
+    Facebook: 'https://www.facebook.com/profile.php?id=61578199871868' as string | null,
   },
 }
 

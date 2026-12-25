@@ -11,7 +11,7 @@ export function KaraokeLines({ lines, delay = 0.3 }: { lines: string[]; delay?: 
 }
 
 function Word({ children, progress, range }: { children: string; progress: MotionValue<number>; range: [number, number] }) {
-  const opacity = useTransform(progress, range, [0.32, 1])
+  const opacity = useTransform(progress, range, [0.55, 1])
   return <motion.span style={{ opacity }}>{children} </motion.span>
 }
 
