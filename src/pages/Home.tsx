@@ -43,7 +43,7 @@ function FeaturedCreations() {
           </div>
           <ButtonLink to="/creations" variant="outline" className="shrink-0">All creations</ButtonLink>
         </Reveal>
-        <ul className="no-scrollbar -mx-5 mt-7 flex snap-x sm:mt-12 snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:scroll-px-8 sm:px-8">
+        <ul className="no-scrollbar -mx-5 mt-7 flex snap-x sm:mt-12 snap-mandatory scroll-px-5 gap-5 overflow-x-auto overflow-y-hidden px-5 pb-2 sm:-mx-8 sm:scroll-px-8 sm:px-8">
           {tracks.map((track, i) => <Reveal as="li" key={track.id} index={Math.min(i, 3)} className="w-72 shrink-0 snap-start"><TrackCard track={track} /></Reveal>)}
         </ul>
       </div>

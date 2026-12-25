@@ -25,7 +25,7 @@ export default function Services() {
       </PageHero>
 
       <nav aria-label="Song types" className="sticky top-18 z-30 border-y max-sm:hidden border-line/60 bg-ink/90 backdrop-blur-xl sm:top-20">
-        <ul className="no-scrollbar shell flex gap-2 overflow-x-auto py-3">
+        <ul className="no-scrollbar shell flex gap-2 overflow-x-auto overflow-y-hidden py-3">
           {services.map((s) => (
             <li key={s.id}><a href={`#${s.id}`} className="flex min-h-11 items-center rounded-full border border-line px-4 text-sm whitespace-nowrap transition-colors hover:border-orchid hover:bg-violet/40">{s.title.replace(/ Songs$/, '')}</a></li>
           ))}

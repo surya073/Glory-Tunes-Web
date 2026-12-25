@@ -18,7 +18,7 @@ export default function Creations() {
         {isDemoCatalogue && hasAudio && <p className="mt-4 text-base text-champagne">Our catalogue is on its way. For now, every entry plays the same sample song.</p>}
       </PageHero>
       <section className="shell min-h-[40rem] pb-24" aria-label="Song gallery">
-        <div role="group" aria-label="Filter by category" className="no-scrollbar -mx-5 flex gap-2.5 overflow-x-auto px-5 py-1 sm:mx-0 sm:flex-wrap sm:px-0">
+        <div role="group" aria-label="Filter by category" className="no-scrollbar -mx-5 flex gap-2.5 overflow-x-auto overflow-y-hidden px-5 py-1 sm:mx-0 sm:flex-wrap sm:px-0">
           {filters.map((f) => (
             <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} className={`min-h-11 shrink-0 rounded-full border px-5 transition-colors ${filter === f ? 'border-orchid bg-violet' : 'border-line hover:border-orchid'}`}>{f}</button>
           ))}

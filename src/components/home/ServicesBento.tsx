@@ -16,7 +16,7 @@ export function ServicesBento() {
           <Link to="/services" className="group inline-flex min-h-11 shrink-0 items-center gap-2 font-display text-champagne">See all services <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" /></Link>
         </Reveal>
         {/* Swipeable row on phones, mosaic on larger screens */}
-        <ul className="no-scrollbar mt-7 flex snap-x sm:mt-12 snap-mandatory gap-4 overflow-x-auto max-sm:-mx-5 max-sm:scroll-px-5 max-sm:px-5 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-12">
+        <ul className="no-scrollbar mt-7 flex snap-x sm:mt-12 snap-mandatory gap-4 overflow-x-auto overflow-y-hidden max-sm:-mx-5 max-sm:scroll-px-5 max-sm:px-5 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-12">
           {featuredServices.map((service, i) => (
             <Reveal as="li" key={service.id} index={i % 3} className={`w-[80vw] shrink-0 snap-start sm:w-auto ${spans[i]}`}>
               <Link to={requestUrl(service)} className="group relative flex h-80 flex-col sm:h-96 justify-end overflow-hidden rounded-card border border-line p-6 transition duration-500 hover:border-orchid hover:shadow-glow lg:h-[25rem]">
