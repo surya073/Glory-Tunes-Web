@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+*.tsbuildinfo
+*.log
+
+# Personal song: do not publish until the couple has agreed. Delete this line to include it.
+public/audio/sample-1.mp3

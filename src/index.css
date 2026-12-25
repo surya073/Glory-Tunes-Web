@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/outfit';
+@import '@fontsource-variable/figtree';
+
+/* Design tokens, sampled from the Glory Tunes logo */
+@theme {
+  --color-ink: #08050e;
+  --color-plum: #130b20;
+  --color-plum-2: #1d1130;
+  --color-line: #37254f;
+  --color-violet: #741ad2;
+  --color-orchid: #c64ff7;
+  --color-lilac: #dcaaff;
+  --color-gold: #cfa573;
+  --color-champagne: #ffe5a5;
+  --color-ivory: #fffaee;
+  --color-muted: #bdb1cf;
+
+  --font-display: 'Outfit Variable', sans-serif;
+  --font-sans: 'Figtree Variable', sans-serif;
+
+  --radius-card: 1.25rem;
+  --shadow-glow: 0 18px 60px -18px rgb(116 26 210 / 0.65);
+  --shadow-gold: 0 10px 36px -10px rgb(255 229 165 / 0.45);
+}
+
+/* Small or sideways phones */
+@custom-variant short (@media (max-height: 600px));
+
+@layer base {
+  html { scroll-behavior: smooth; background: var(--color-ink); color-scheme: dark; }
+  body { @apply bg-ink font-sans text-ivory antialiased; overflow-x: clip; }
+  h1, h2, h3 { @apply font-display text-balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-violet); color: var(--color-ivory); }
+  :focus-visible { outline: 2px solid var(--color-champagne); outline-offset: 3px; }
+  button { cursor: pointer; }
+}
+
+@utility shell { @apply mx-auto w-full max-w-[78rem] px-5 sm:px-8; }
+@utility section { @apply py-20 sm:py-28; }
+@utility display-lg { @apply font-display text-4xl leading-[1.08] font-medium tracking-[-0.025em] sm:text-5xl lg:text-6xl; }
+@utility glass { @apply border border-white/10 bg-plum/70 backdrop-blur-xl; }
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+/* Karaoke fill: each line is sung in, like lyrics on a screen */
+.karaoke {
+  --sung: var(--color-ivory), var(--color-ivory);
+  background-image: linear-gradient(90deg, var(--sung) 50%, rgb(220 170 255 / 0.38) 50%);
+  background-size: 200% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: sing 1.1s cubic-bezier(0.4, 0, 0.3, 1) both;
+}
+.karaoke-gold { --sung: var(--color-orchid), var(--color-champagne); }
+@keyframes sing { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* Slow colour drift behind sections */
+.aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; mask-image: linear-gradient(transparent, #000 18%, #000 65%, transparent); }
+.aurora::before, .aurora::after {
+  content: ''; position: absolute; width: 55vmax; height: 55vmax; border-radius: 50%;
+  animation: drift 24s ease-in-out infinite alternate;
+}
+.aurora::before { left: -20vmax; top: -15vmax; background: radial-gradient(closest-side, rgb(116 26 210 / 0.42), transparent); }
+.aurora::after { right: -22vmax; bottom: -22vmax; background: radial-gradient(closest-side, rgb(198 79 247 / 0.2), transparent); animation-delay: -12s; }
+@keyframes drift { to { transform: translate3d(9vmax, 6vmax, 0) scale(1.12); } }
+
+.float-note { animation: float 9s ease-in-out infinite alternate; }
+@keyframes float { from { transform: translateY(12px) rotate(-8deg); } to { transform: translateY(-22px) rotate(10deg); } }
+
+.ribbon-light { stroke-dasharray: 0.12 0.88; animation: travel 9s linear infinite; }
+@keyframes travel { to { stroke-dashoffset: -1; } }
+
+.eq span { transform-origin: bottom; animation: eq 0.9s ease-in-out infinite alternate; }
+.eq[data-playing='false'] span { animation: none; transform: scaleY(0.25); }
+@keyframes eq { from { transform: scaleY(0.2); } to { transform: scaleY(1); } }
+
+/* Seek and volume sliders */
+.slider { appearance: none; height: 20px; background: transparent; cursor: pointer; }
+.slider::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--color-orchid), var(--color-champagne)) 0 / var(--fill, 0%) 100% no-repeat, rgb(255 255 255 / 0.18); }
+.slider::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--color-orchid), var(--color-champagne)) 0 / var(--fill, 0%) 100% no-repeat, rgb(255 255 255 / 0.18); }
+.slider::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: var(--color-ivory); }
+.slider::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--color-ivory); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
