@@ -51,6 +51,7 @@ export const reasons: Reason[] = [
  * PLACEHOLDERS, not real reviews. Replace with genuine customer reviews and set
  * `placeholder` to false on each one to remove its label.
  */
+/** Entries marked `placeholder: true` are hidden. For a real review, replace the text and set it to false. */
 export const testimonials = [
   { quote: 'This space is reserved for a customer’s words about hearing their birthday song for the first time.', name: 'Customer name', occasion: 'Birthday song', placeholder: true },
   { quote: 'This space is reserved for a couple’s review of the song made for their wedding day.', name: 'Customer name', occasion: 'Wedding song', placeholder: true },

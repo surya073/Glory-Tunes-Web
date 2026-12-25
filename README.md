@@ -30,7 +30,7 @@ If the pages and the server are on different domains, set `VITE_API_URL` when bu
 | --- | --- |
 | Email, phone, WhatsApp, social links | `src/config/site.ts` |
 | Songs (MP3s go in `public/audio`) | `src/data/tracks.ts` |
-| Customer reviews | `src/data/content.ts` |
+| Customer reviews (hidden until one has `placeholder: false`) | `src/data/content.ts` |
 | Services | `src/data/services.ts` |
 | Languages, genres, moods | `src/data/songForm.ts` |
 | Colours and fonts | `src/index.css` |
